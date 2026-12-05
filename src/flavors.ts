@@ -11,6 +11,8 @@ export type Flavor = {
   glow: string;
 };
 
+const asset = (file: string) => `${import.meta.env.BASE_URL}${file}`;
+
 export const flavors: Flavor[] = [
   {
     id: "classic",
@@ -18,7 +20,7 @@ export const flavors: Flavor[] = [
     shortName: "سادة",
     description: "طعم السمسم على أصوله.",
     detail: "حلاوة طحينية بنكهة السمسم الصافية وقوام ناعم يتفتّت مع كل قطعة.",
-    image: "/images/flavor-classic.webp",
+    image: asset("flavor-classic.webp"),
     accent: "#edbf77",
     glow: "#583317",
   },
@@ -28,7 +30,7 @@ export const flavors: Flavor[] = [
     shortName: "فستق",
     description: "حلاوة غنية بقرمشة الفستق.",
     detail: "طعم الهاشمية الأصيل مع قطع الفستق اللي تضيف قرمشة لكل لقمة.",
-    image: "/images/flavor-pistachio.webp",
+    image: asset("flavor-pistachio.webp"),
     accent: "#ccc480",
     glow: "#414020",
   },
@@ -38,7 +40,7 @@ export const flavors: Flavor[] = [
     shortName: "شوكولاتة",
     description: "السمسم يتلاقى مع الكاكاو.",
     detail: "حلاوة السمسم مع تموّجات من الشوكولاتة، لمحبي نكهة الكاكاو الغنية.",
-    image: "/images/flavor-chocolate.webp",
+    image: asset("flavor-chocolate.webp"),
     accent: "#e3a87f",
     glow: "#552b22",
   },
@@ -49,5 +51,5 @@ export function getFlavor(id: FlavorId) {
 }
 
 export function texturePath(id: FlavorId, face: "top" | "side") {
-  return `/images/textures/${id}-${face}.webp`;
+  return asset(`${id}-${face}.webp`);
 }
